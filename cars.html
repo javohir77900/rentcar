@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cars - Elite Car Rentals</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        /* Cars Section */
+        .cars {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cars h2 {
+            font-size: 36px;
+            color: #222;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cars h2::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background-color: #ffcc00;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            background-color: #333;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .filter-btn:hover {
+            background-color: #ffcc00;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .filter-btn.active {
+            background-color: #ffcc00;
+            color: #000;
+        }
+
+        /* Car Table */
+        .car-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .car-table th,
+        .car-table td {
+            padding: 15px;
+            text-align: left;
+            font-size: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .car-table th {
+            background-color: #333;
+            color: white;
+            font-weight: bold;
+        }
+
+        .car-table tr {
+            transition: background-color 0.3s;
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        .car-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .car-table tr:hover {
+            background-color: #fff3cd;
+        }
+
+        .car-table .category {
+            text-transform: capitalize;
+        }
+
+        .car-table .price {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .rent-btn {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #000;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .rent-btn:hover {
+            background-color: #e6b800;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cars h2 {
+                font-size: 28px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .car-table th,
+            .car-table td {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .car-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="cars">
+        <h2>Our Fleet</h2>
+        <div class="filter-section">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="sports">Sports</button>
+            <button class="filter-btn" data-category="suv">SUV</button>
+            <button class="filter-btn" data-category="sedan">Sedan</button>
+            <button class="filter-btn" data-category="luxury">Luxury</button>
+        </div>
+        <table class="car-table" id="carTable">
+            <thead>
+                <tr>
+                    <th>Car Model</th>
+                    <th>Category</th>
+                    <th>Features</th>
+                    <th>Price/Day</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-category="sports">
+                    <td>Porsche 911 Turbo</td>
+                    <td class="category">Sports</td>
+                    <td>400 HP, 2-door, Auto</td>
+                    <td class="price">$150</td>
+                    <td><a href="./rent.now.html" class="rent-btn">Rent Now</a></td>
+                </tr>
+                <tr data-category="suv">
+                    <td>Range Rover Sport</td>
+                    <td class="category">SUV</td>
+                    <td>300 HP, 4-door, All-Wheel Drive</td>
+                    <td class="price">$100</td>
+                    <td><a href="./rent.now.html" class="rent-btn">Rent Now</a></td>
+                </tr>
+                <tr data-category="sedan">
+                    <td>Mercedes-Benz E-Class</td>
+                    <td class="category">Sedan</td>
+                    <td>200 HP, 4-door, Comfort Mode</td>
+                    <td class="price">$80</td>
+                    <td><a href="./rent.now.html" class="rent-btn">Rent Now</a></td>
+                </tr>
+                <tr data-category="luxury">
+                    <td>Rolls-Royce Phantom</td>
+                    <td class="category">Luxury</td>
+                    <td>563 HP, 4-door, Premium Interior</td>
+                    <td class="price">$300</td>
+                    <td><a href="./rent.now.html" class="rent-btn">Rent Now</a></td>
+                </tr>
+                <tr data-category="sports">
+                    <td>Ferrari 488 GTB</td>
+                    <td class="category">Sports</td>
+                    <td>660 HP, 2-door, Turbocharged</td>
+                    <td class="price">$200</td>
+                    <td><a href="./rent.now.html" class="rent-btn">Rent Now</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+        // Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const carRows = document.querySelectorAll('.car-table tbody tr');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                // Get selected category
+                const category = button.getAttribute('data-category');
+
+                // Filter cars
+                carRows.forEach(row => {
+                    const rowCategory = row.getAttribute('data-category');
+                    if (category === 'all' || rowCategory === category) {
+                        row.style.display = '';
+                        row.style.animation = 'slideUp 0.8s ease-out forwards';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Animate rows on page load
+        carRows.forEach((row, index) => {
+            row.style.animationDelay = `${index * 0.2}s`;
+        });
+    </script>
+</body>
+</html>

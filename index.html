@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Car Rentals - Professional Car Rental Service</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            background-color: #f4f4f4;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+        }
+
+        ul li {
+            margin-left: 20px;
+        }
+
+        ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ffcc00;
+            transition: width 0.3s;
+        }
+
+        ul li a:hover {
+            color: #ffcc00;
+        }
+
+        ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-image: url('img/./Screenshot\ 2025-08-26\ at\ 11.18.35.png'); /* Background image - replace with your own URL */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: slideUp 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background-color: #e6b800;
+        }
+
+        /* Car Listings Section */
+        .cars {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cars h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .cars h2::after {
+            content: '';
+            width: 100px;
+            height: 3px;
+            background-color: #ffcc00;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .car-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .car-info p {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .rent-btn {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .rent-btn:hover {
+            background-color: #e6b800;
+        }
+
+     
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+   
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+      
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            nav { flex-direction: column; }
+            ul { margin-top: 10px; }
+            ul li { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">car rent by "logic.core"</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="./cars.html">Cars</a></li>
+                <li><a href="./conatct.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Rent Your Dream Car Today</h1>
+            <p>Experience luxury and comfort with our premium car rental services. Creative, fast, and reliable.</p>
+            <a href="./browse.cars.html" class="cta-btn">Browse Cars</a>
+        </div>
+    </section>
+
+    <!-- Car Listings Section -->
+    <section id="cars" class="cars">
+        <h2>Our Fleet</h2>
+        <div class="car-grid">
+            <div class="car-card">
+                <img src="img/./Screenshot 2025-08-26 at 11.15.06.png" alt="Sports Car" class="car-img">
+                <div class="car-info">
+                    <h3>Luxury Sports Car</h3>
+                    <p>Speed and style combined. $1500/day</p>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="img/./Screenshot 2025-08-26 at 11.16.00.png" alt="SUV" class="car-img">
+                <div class="car-info">
+                    <h3>Family SUV</h3>
+                    <p>Spacious and comfortable for trips. $300/day</p>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="img/./Screenshot 2025-08-26 at 11.16.35.png" alt="Sedan" class="car-img">
+                <div class="car-info">
+                    <h3>Executive Sedan</h3>
+                    <p>Elegant and efficient. $200/day</p>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2025 Elite Car Rentals. All rights reserved. | Contact: info@elitecarrentals.com</p>
+    </footer>
+
+    <script>
+        // JavaScript for Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scroll for Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animate Cards on Scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                }
+            });
+        });
+
+        document.querySelectorAll('.car-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Cars - Elite Car Rentals</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        /* Browse Cars Section */
+        .browse-cars {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .browse-cars h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            position: relative;
+            color: #222;
+        }
+
+        .browse-cars h2::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background-color: #ffcc00;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            background-color: #333;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .filter-btn:hover {
+            background-color: #ffcc00;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .filter-btn.active {
+            background-color: #ffcc00;
+            color: #000;
+        }
+
+        /* Car Grid */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .car-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .car-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.05);
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .car-info p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+
+        .rent-btn {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #000;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .rent-btn:hover {
+            background-color: #e6b800;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .browse-cars h2 {
+                font-size: 28px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .car-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="browse-cars">
+        <h2>Browse Our Premium Cars</h2>
+        <div class="filter-section">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="sports">Sports</button>
+            <button class="filter-btn" data-category="suv">SUV</button>
+            <button class="filter-btn" data-category="sedan">Sedan</button>
+            <button class="filter-btn" data-category="luxury">Luxury</button>
+        </div>
+        <div class="car-grid" id="carGrid">
+            <div class="car-card" data-category="sports">
+                <img src="img/./Screenshot 2025-08-26 at 11.27.12.png" alt="Sports Car" class="car-img">
+                <div class="car-info">
+                    <h3>Porsche 911 Turbo</h3>
+                    <p>Experience the thrill of speed with this iconic sports car.</p>
+                    <div class="price">$150/day</div>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+            <div class="car-card" data-category="suv">
+                <img src="img/./Screenshot 2025-08-26 at 11.27.58.png" alt="SUV" class="car-img">
+                <div class="car-info">
+                    <h3>Range Rover Sport</h3>
+                    <p>Perfect for family trips with luxury and comfort.</p>
+                    <div class="price">$100/day</div>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+            <div class="car-card" data-category="sedan">
+                <img src="img/./Screenshot 2025-08-26 at 11.28.39.png" alt="Sedan" class="car-img">
+                <div class="car-info">
+                    <h3>Mercedes-Benz E-Class</h3>
+                    <p>Elegant and efficient for business or leisure.</p>
+                    <div class="price">$80/day</div>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+            <div class="car-card" data-category="luxury">
+                <img src="img/./Screenshot 2025-08-26 at 11.29.29.png" alt="Luxury Car" class="car-img">
+                <div class="car-info">
+                    <h3>Rolls-Royce Phantom</h3>
+                    <p>Unparalleled luxury for an unforgettable experience.</p>
+                    <div class="price">$300/day</div>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+            <div class="car-card" data-category="sports">
+                <img src="./img/Screenshot 2025-08-26 at 11.31.58.png" alt="Ferrari" class="car-img">
+                <div class="car-info">
+                    <h3>Ferrari 488 GTB</h3>
+                    <p>Feel the power of Italian engineering.</p>
+                    <div class="price">$200/day</div>
+                    <a href="./rent.now.html" class="rent-btn">Rent Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const carCards = document.querySelectorAll('.car-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                // Get selected category
+                const category = button.getAttribute('data-category');
+
+                // Filter cars
+                carCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Animate cards on page load
+        carCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+    </script>
+</body>
+</html>

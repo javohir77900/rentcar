@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Now - Elite Car Rentals</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        /* Rent Now Section */
+        .rent-now {
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background-image: url('img/./Screenshot\ 2025-08-26\ at\ 11.46.31.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .rent-now::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .rent-now-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .rent-now h2 {
+            font-size: 36px;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .rent-now h2::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background-color: #ffcc00;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Form Styles */
+        .rent-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: slideUp 1s ease-out;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+            outline: none;
+        }
+
+        .submit-btn {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #e6b800;
+            transform: scale(1.05);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            color: #28a745;
+            font-size: 18px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .rent-now {
+                padding: 40px 10px;
+            }
+
+            .rent-now h2 {
+                font-size: 28px;
+            }
+
+            .rent-form {
+                padding: 20px;
+            }
+
+            .submit-btn {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="rent-now">
+        <div class="rent-now-content">
+            <h2>Rent Your Car Now</h2>
+            <form id="rentForm" class="rent-form">
+                <div class="form-group">
+                    <label for="carModel">Select Car Model</label>
+                    <select id="carModel" name="carModel" required>
+                        <option value="" disabled selected>Select a car</option>
+                        <option value="porsche">Porsche 911 Turbo - $150/day</option>
+                        <option value="range-rover">Range Rover Sport - $100/day</option>
+                        <option value="mercedes">Mercedes-Benz E-Class - $80/day</option>
+                        <option value="rolls-royce">Rolls-Royce Phantom - $300/day</option>
+                        <option value="ferrari">Ferrari 488 GTB - $200/day</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rentalDate">Rental Start Date</label>
+                    <input type="date" id="rentalDate" name="rentalDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="rentalDays">Number of Days</label>
+                    <input type="number" id="rentalDays" name="rentalDays" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <button type="submit" class="submit-btn">Submit Rental Request</button>
+            </form>
+            <div class="success-message" id="successMessage">
+                Thank you! Your rental request has been submitted successfully.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Form Submission Handling
+        document.getElementById('rentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const carModel = document.getElementById('carModel').value;
+            const rentalDate = document.getElementById('rentalDate').value;
+            const rentalDays = document.getElementById('rentalDays').value;
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            // Basic validation
+            if (!carModel || !rentalDate || !rentalDays || !fullName || !email || !phone) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+
+            // Reset form
+            this.reset();
+
+            // Log form data (for demo purposes, replace with backend API call)
+            console.log({
+                carModel,
+                rentalDate,
+                rentalDays,
+                fullName,
+                email,
+                phone
+            });
+
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('rentalDate').setAttribute('min', today);
+
+        // Animate form on load
+        document.querySelector('.rent-form').style.animation = 'slideUp 1s ease-out';
+    </script>
+</body>
+</html>
